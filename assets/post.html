@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varritech - Kimi K3 Agent Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 1200px;
+      height: 1200px;
+      background: #0a0020;
+      font-family: 'Chakra Petch', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    /* Freeform gradient blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+    }
+    
+    .blob-1 {
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      top: -100px;
+      right: -100px;
+    }
+    
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(225deg, #f093fb 0%, #f5576c 100%);
+      bottom: -50px;
+      left: -100px;
+    }
+    
+    .blob-3 {
+      width: 350px;
+      height: 350px;
+      background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+      top: 50%;
+      left: 60%;
+    }
+    
+    /* Scanlines */
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    /* Vignette */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, rgba(10, 0, 32, 0.6) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    
+    /* Bauhaus shapes */
+    .bauhaus {
+      position: absolute;
+      opacity: 0.1;
+    }
+    
+    .bauhaus-1 {
+      width: 120px;
+      height: 120px;
+      border: 3px solid #fff;
+      top: 150px;
+      left: 100px;
+      transform: rotate(15deg);
+    }
+    
+    .bauhaus-2 {
+      width: 80px;
+      height: 80px;
+      background: #ff6b6b;
+      border-radius: 50%;
+      top: 200px;
+      right: 150px;
+    }
+    
+    .bauhaus-3 {
+      width: 0;
+      height: 0;
+      border-left: 50px solid transparent;
+      border-right: 50px solid transparent;
+      border-bottom: 100px solid #4ecdc4;
+      bottom: 300px;
+      left: 200px;
+      opacity: 0.08;
+    }
+    
+    .bauhaus-4 {
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(45deg, #ffeaa7 50%, #fd79a8 50%);
+      bottom: 100px;
+      right: 100px;
+      transform: rotate(30deg);
+      opacity: 0.12;
+    }
+    
+    /* Main content container */
+    .container {
+      position: relative;
+      z-index: 10;
+      padding: 80px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    /* Logo */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .logo {
+      width: 80px;
+      height: 80px;
+      background-image: url('varritech-logo.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      filter: invert(1) brightness(2);
+    }
+    
+    .brand-name {
+      color: #fff;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    
+    /* Hook with strikethrough */
+    .hook-container {
+      margin-top: 40px;
+    }
+    
+    .hook-strikethrough {
+      color: #6b7280;
+      font-size: 42px;
+      font-weight: 600;
+      text-decoration: line-through;
+      text-decoration-color: #84cc16;
+      text-decoration-thickness: 3px;
+    }
+    
+    .hook-pivot {
+      color: #84cc16;
+      font-size: 52px;
+      font-weight: 700;
+      margin-top: 10px;
+      line-height: 1.1;
+    }
+    
+    /* Stat pills */
+    .stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 50px;
+    }
+    
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 20px 28px;
+      flex: 1;
+    }
+    
+    .stat-value {
+      color: #84cc16;
+      font-size: 36px;
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      color: #d1d5db;
+      font-size: 16px;
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+    
+    /* Glassmorphism diff card */
+    .diff-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 40px;
+      margin-top: 40px;
+    }
+    
+    .diff-title {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    
+    .diff-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .diff-row:last-child {
+      border-bottom: none;
+    }
+    
+    .diff-label {
+      color: #9ca3af;
+      font-size: 18px;
+    }
+    
+    .diff-claude {
+      color: #ef4444;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .diff-kimi {
+      color: #84cc16;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    .diff-savings {
+      color: #84cc16;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    /* CTA */
+    .cta-container {
+      margin-top: 30px;
+    }
+    
+    .cta-text {
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    
+    .cta-accent {
+      color: #84cc16;
+    }
+    
+    /* Tagline */
+    .tagline {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 16px;
+      font-style: italic;
+      text-align: right;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  
+  <!-- Scanlines and vignette -->
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  
+  <!-- Bauhaus shapes -->
+  <div class="bauhaus bauhaus-1"></div>
+  <div class="bauhaus bauhaus-2"></div>
+  <div class="bauhaus bauhaus-3"></div>
+  <div class="bauhaus bauhaus-4"></div>
+  
+  <!-- Main content -->
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo-container">
+      <div class="logo"></div>
+      <div class="brand-name">VARRITECH</div>
+    </div>
+    
+    <!-- Hook -->
+    <div class="hook-container">
+      <div class="hook-strikethrough">Paying $500/month for Claude?</div>
+      <div class="hook-pivot">Same quality. 1/4 the price.<br><span style="color: #fff;">Kimi K3 changes everything.</span></div>
+    </div>
+    
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-pill">
+        <div class="stat-value">70%</div>
+        <div class="stat-label">Cost reduction</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-value">$3/$15</div>
+        <div class="stat-label">Per 1M tokens (in/out)</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-value">256K</div>
+        <div class="stat-label">Context window</div>
+      </div>
+    </div>
+    
+    <!-- Diff card -->
+    <div class="diff-card">
+      <div class="diff-title">Monthly cost comparison (typical dev)</div>
+      <div class="diff-row">
+        <span class="diff-label">Claude Sonnet</span>
+        <span class="diff-claude">$330/mo</span>
+      </div>
+      <div class="diff-row">
+        <span class="diff-label">Kimi K3</span>
+        <span class="diff-kimi">$99/mo</span>
+      </div>
+      <div class="diff-row">
+        <span class="diff-label">Annual savings</span>
+        <span class="diff-savings">$2,772/year</span>
+      </div>
+    </div>
+    
+    <!-- CTA -->
+    <div class="cta-container">
+      <div class="cta-text"><span class="cta-accent">FORK THE REPO</span> → github.com/christian-varritech/kimi-k3-agent-stack</div>
+      <div class="tagline">Bold ideas wait for no one.</div>
+    </div>
+  </div>
+</body>
+</html>
